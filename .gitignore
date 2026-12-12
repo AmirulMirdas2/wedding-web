@@ -1,0 +1,6 @@
+# Data ucapan tamu (dibuat server.py saat situs berjalan): isi pribadi tamu, jangan ikut di-commit
+ucapan.json
+
+# Pengaturan lokal editor/Claude & sampah Python
+.claude/
+__pycache__/

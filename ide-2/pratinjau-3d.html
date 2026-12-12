@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pratinjau bingkai 3D</title>
+  <!-- Halaman review saja (belum bagian website). model-viewer = komponen siap pakai dari Google untuk menampilkan .glb -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: radial-gradient(#fff, #f1ede6); font-family: Georgia, serif; color: #5c5246; }
+    p { margin: 1rem; text-align: center; font-style: italic; }
+    model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+  </style>
+</head>
+<body>
+  <p>Seret untuk memutar, scroll/cubit untuk zoom</p>
+  <model-viewer src="assets/bingkai-3d.glb" alt="Bingkai foto 3D" camera-controls auto-rotate
+    environment-image="assets/pantulan-ruang.jpg" exposure="1.2" shadow-intensity="0.6" camera-orbit="25deg 80deg auto"></model-viewer>
+</body>
+</html>

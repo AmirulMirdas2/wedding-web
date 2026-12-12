@@ -1,0 +1,97 @@
+/* Doa & tanda kasih + buku ucapan amplop. Dipakai ide-3 dan gabungan (bersama ucapan.js). */
+
+/* ===== Doa & Tanda Kasih (adegan di lorong) ===== */
+.gift h2 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(1.8rem, 5vw, 2.6rem); margin: .3rem 0 .6rem; }
+.gift-text { font-size: 1.12rem; line-height: 1.5; color: var(--muted); max-width: 26em; margin: 0 auto 1.4rem; }
+button.btn { cursor: pointer; }
+button.btn:disabled { opacity: .5; cursor: wait; }
+
+/* ===== Jendela (dialog bawaan browser: Esc, fokus, dan latar gelap sudah otomatis) ===== */
+html:has(dialog[open]) { overflow: hidden; }            /* halaman (dan kamera) tidak ikut bergulir */
+.sheet { width: min(34rem, 92vw); max-height: 90dvh; margin: auto; padding: 2.6rem 1.8rem 2rem; text-align: center; color: var(--ink);
+         border: 1px solid var(--gold-line); outline: 1px solid var(--gold-line); outline-offset: -8px;
+         background: #fffdf9; box-shadow: 0 30px 60px -20px rgba(70, 50, 30, .45); overflow-y: auto; }
+.sheet.wide { width: min(52rem, 94vw); }
+.sheet[open], .reader[open] { animation: rise .45s cubic-bezier(.2, .8, .2, 1); }
+.sheet::backdrop, .reader::backdrop { background: rgba(58, 46, 35, .45); backdrop-filter: blur(4px); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+.sheet h2 { font-family: var(--script); font-weight: 400; font-size: clamp(2.6rem, 8vw, 3.6rem); color: #6e5024; margin: .2rem 0 .6rem; }
+.x { position: absolute; top: .9rem; right: 1rem; border: 0; background: none; font: 300 2rem/1 var(--serif); color: var(--muted); cursor: pointer; }
+.note { font-size: 1.1rem; line-height: 1.5; color: var(--muted); max-width: 26em; margin: 0 auto 1.6rem; }
+
+/* Rekening: kartu kertas bergaris emas */
+.accounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.acct { padding: 1.4rem 1rem; border: 1px solid var(--gold-line); background: #fff url("../ide-2/assets/kertas-belakang.jpg") center / cover; }
+.bank { font-weight: 600; font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.num { font-size: 1.7rem; letter-spacing: .06em; margin: .4rem 0 .1rem; font-variant-numeric: tabular-nums; }
+.holder { color: var(--muted); font-style: italic; margin-bottom: 1rem; }
+
+/* ===== Amplop: kertas asli + lipatan CSS (tanpa SVG). Ukuran mengikuti lebarnya (satuan cqw) ===== */
+.env { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; color: inherit;
+       container-type: inline-size; perspective: 900px; }
+.env > * { position: absolute; }
+.env-back, .env-front, .env-flap { inset: 0; background: #efe3cc url("../ide-2/assets/kertas-belakang.jpg") center / cover; }
+.env-front, .env-flap { background-color: #ead2cc; background-blend-mode: multiply; }   /* amplop merah muda pudar, surat tetap gading */
+.env-back { background-color: #d9b9b2; background-blend-mode: multiply; box-shadow: 0 14px 28px -14px rgba(80, 55, 30, .55); }
+.env-front { z-index: 3; clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+  background-image: linear-gradient(to top right, transparent 49.7%, rgba(130, 95, 55, .22) 50%, transparent 50.4%),
+                    linear-gradient(to top left, transparent 49.7%, rgba(130, 95, 55, .22) 50%, transparent 50.4%),
+                    url("../ide-2/assets/kertas-belakang.jpg"); }
+.env-flap { z-index: 4; bottom: auto; height: 56%; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0) 40%, rgba(120, 85, 45, .16)), url("../ide-2/assets/kertas-belakang.jpg");
+  transition: transform .6s .45s cubic-bezier(.4, 0, .2, 1), z-index 0s .75s; }        /* menutup: tunggu surat masuk dulu */
+.env.open .env-flap { transform: rotateX(180deg); z-index: 1; transition: transform .6s cubic-bezier(.4, 0, .2, 1), z-index 0s .3s; }
+.seal { z-index: 5; left: 50%; top: 56%; width: 17cqw; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+        transform: translate(-50%, -50%); font: 400 4.6cqw var(--script); color: rgba(255, 232, 228, .8);
+        background: radial-gradient(circle at 35% 30%, #d48b91, #a3474f 55%, #7a2d37);
+        box-shadow: inset 0 0 0 .6cqw rgba(255, 255, 255, .14), 0 .5cqw 1.2cqw rgba(60, 20, 20, .35);
+        transition: transform .35s 1.05s, opacity .35s 1.05s; }                          /* segel kembali setelah tutup menutup */
+.env.open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(-20deg); transition-delay: 0s; }
+.from { z-index: 5; left: 8%; right: 8%; bottom: 9%; text-align: center; font: italic 600 max(.9rem, 7cqw)/1.2 var(--serif); letter-spacing: .02em; color: #5a3f1c;   /* huruf tegak-miring biasa, bukan huruf sambung */
+        display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }   /* nama panjang turun ke baris kedua */
+
+/* Surat di dalam amplop */
+.env .letter { z-index: 2; left: 6%; right: 6%; top: 5%; height: 90%; padding: 7cqw 7cqw 5cqw; overflow: hidden; text-align: left;
+  background: #fffdf8 url("../ide-2/assets/kertas-belakang.jpg") center / cover; box-shadow: 0 .4cqw 1.6cqw rgba(80, 55, 30, .25);
+  transition: transform .65s cubic-bezier(.3, .7, .2, 1); }
+.env.open .letter { transform: translateY(-74%); transition-delay: .45s; }              /* naik keluar setelah tutup terbuka */
+.env.front .letter { z-index: 6; }
+.env.read .letter { transform: translateY(-10%) scale(1.04); overflow-y: auto; transition-delay: 0s; }
+.l-to { font: 400 7cqw/1.1 var(--script); color: #6e5024; margin-bottom: 3cqw; }
+.l-msg { font-size: max(1rem, 4.2cqw); line-height: 1.5; white-space: pre-line; }
+.l-from { margin-top: 3cqw; text-align: right; font: italic 600 max(1rem, 4.6cqw) var(--serif); color: #5a3f1c; }
+.l-date { text-align: right; font-size: max(.8rem, 3cqw); color: var(--muted); }
+
+/* Kotak tulis: surat = formulir */
+.compose { max-width: 30rem; margin: 0 auto 1rem; }
+.compose .env { aspect-ratio: 4 / 3; margin: 44% 0 1.6rem;   /* ruang di atas untuk tutup & surat yang keluar */
+  transition: transform .7s cubic-bezier(.5, 0, .3, 1), opacity .7s; }
+.compose .env.sent { transform: translateY(60%) scale(.35) rotate(-8deg); opacity: 0; }
+.compose .letter { display: flex; flex-direction: column; }
+.compose textarea, .compose input { font: inherit; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--gold-line); }
+.compose textarea { flex: 1; resize: none; font-size: max(1rem, 4cqw); line-height: 1.5; padding: .2rem 0;
+  background: repeating-linear-gradient(transparent 0 calc(1.5em - 1px), rgba(168, 138, 86, .25) calc(1.5em - 1px) 1.5em); border: 0; }
+.l-from input { width: 60%; font: italic 600 max(1rem, 4.4cqw) var(--serif); color: #5a3f1c; text-align: left; }
+.compose textarea:focus, .compose input:focus { outline: 1px dashed var(--gold); outline-offset: 2px; }
+.status { min-height: 1.4em; margin-top: .8rem; font-style: italic; color: var(--muted); }
+
+/* Tumpukan ucapan tamu */
+.envelopes { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8rem, 40%), 1fr)); gap: 1.8rem 1.2rem;
+             margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid var(--gold-line); }
+.envelopes .empty { grid-column: 1 / -1; font-style: italic; color: var(--muted); }
+.env.mini { cursor: pointer; transition: transform .35s; }
+/* Amplop kecil: tutup & segel sedikit lebih tinggi supaya nama dua baris tidak tertutup segel */
+.env.mini .env-front { clip-path: polygon(0 0, 50% 44%, 100% 0, 100% 100%, 0 100%); }
+.env.mini .env-flap { height: 48%; }
+.env.mini .seal { top: 47%; width: 14cqw; }
+.env.mini .from { bottom: 6%; font-size: max(.8rem, 7cqw); line-height: 1.1; }
+.env.mini:hover, .env.mini:focus-visible { transform: translateY(-5px) rotate(-1.5deg); }
+.env.mini:hover .env-flap, .env.mini:focus-visible .env-flap { transform: rotateX(28deg); transition-delay: 0s; }   /* tutup sedikit terangkat */
+.env.mini:focus-visible { outline: 1px dashed var(--gold); outline-offset: 6px; }
+.envelopes .new { animation: drop .8s cubic-bezier(.2, .8, .2, 1.2); }
+@keyframes drop { from { opacity: 0; transform: translateY(-60px) scale(.6) rotate(-10deg); } }
+
+/* Jendela baca: amplop besar di tengah layar */
+.reader { width: min(32rem, 90vw); margin: auto; padding: 0 0 1rem; border: 0; background: none; overflow: visible; text-align: center; }
+.reader .env { margin: 44% 0 2rem; }                   /* ruang di atas untuk tutup & surat yang keluar */
+.reader.leaving { opacity: 0; transform: scale(.94); transition: opacity .3s, transform .3s; }

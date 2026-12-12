@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pernikahan Rizky &amp; Aisyah</title>
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    Adegan pintu. Section ini sengaja tinggi (400vh) supaya ada "jarak scroll".
+    Isinya (.stage) menempel di layar (sticky) selama jarak itu, dan script.js
+    mengubah variabel --p dari 0 ke 1 sesuai seberapa jauh user sudah scroll.
+    Sumber & lisensi gambar: assets/SUMBER.md
+  -->
+  <section id="door-scene" class="door-scene">
+    <div class="stage">
+      <div class="room">
+        <div class="ceiling" aria-hidden="true"></div>
+        <div class="skirting" aria-hidden="true"></div>
+        <!-- lantai & karpet: foto tekstur asli yang "direbahkan" dengan transformasi 3D -->
+        <div class="floor" aria-hidden="true"></div>
+        <div class="carpet" aria-hidden="true"></div>
+
+        <!-- Foto pasangan di dinding: cukup ganti src dengan foto kalian -->
+        <figure class="photo left">
+          <img class="pic" src="assets/foto-kiri.webp" alt="Foto pasangan">
+          <img class="frame" src="assets/frame.webp" alt="">
+        </figure>
+        <figure class="photo right">
+          <img class="pic" src="assets/foto-kanan.webp" alt="Foto pasangan">
+          <img class="frame" src="assets/frame.webp" alt="">
+        </figure>
+
+        <div class="doorway">
+          <div class="cornice" aria-hidden="true"></div>
+          <div class="door-frame">
+            <div class="opening">
+              <div class="light" aria-hidden="true"></div>
+              <div class="leaves">
+                <div class="leaf left">
+                  <img src="assets/door-leaf.webp" alt="">
+                  <p class="door-text" aria-hidden="true">Selamat<br>Datang</p>
+                </div>
+                <div class="leaf right">
+                  <img src="assets/door-leaf.webp" alt="">
+                  <p class="door-text" aria-hidden="true">Selamat<br>Datang</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <img class="garland" src="assets/garland.webp" alt="">
+        </div>
+
+        <div class="decor left" aria-hidden="true">
+          <img class="bouquet" src="assets/flowers-stand.webp" alt="">
+          <img class="stand" src="assets/stand.webp" alt="">
+        </div>
+        <div class="decor right" aria-hidden="true">
+          <img class="bouquet" src="assets/flowers-stand.webp" alt="">
+          <img class="stand" src="assets/stand.webp" alt="">
+        </div>
+      </div>
+      <h1 class="sr-only">Selamat Datang</h1>
+      <p class="hint">Gulir ke bawah untuk membuka pintu</p>
+    </div>
+  </section>
+
+  <!-- Galeri 3D: bingkai foto melayang yang dilewati saat scroll (isi foto & teks di galeri.js) -->
+  <section id="gallery" class="gallery">
+    <div class="gallery-stage">
+      <canvas aria-label="Galeri 3D foto perjalanan kami"></canvas>
+      <h2 class="gallery-title">Cerita Kami</h2>
+      <p class="gallery-hint">Seret bingkai untuk memutar &middot; ketuk untuk melihat baliknya</p>
+    </div>
+  </section>
+
+  <!-- Sementara: bagian setelah galeri, menunggu langkah berikutnya -->
+  <main class="after">
+    <p class="names">Rizky &amp; Aisyah</p>
+    <p class="date">Sabtu, 20 Maret 2027</p>
+  </main>
+
+  <!-- Kelopak mawar berjatuhan; isinya dibuat oleh script.js -->
+  <div class="petals" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+  <!-- Three.js (pustaka 3D untuk web) dari CDN; importmap memberi nama pendek "three" untuk alamatnya -->
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="galeri.js"></script>
+</body>
+</html>

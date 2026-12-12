@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pernikahan Rizky &amp; Aisyah</title>
+  <meta name="description" content="Undangan pernikahan Rizky dan Aisyah, Sabtu 20 Maret 2027 di Jakarta.">
+  <meta name="theme-color" content="#2b2724">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <!--
+    Foto contoh: Unsplash via Wikimedia Commons, lisensi CC0 (bebas dipakai tanpa atribusi).
+    Ganti semua src="https://upload.wikimedia.org/..." dengan foto prewedding Anda sendiri.
+  -->
+
+  <!-- ===== Sampul ===== -->
+  <div id="cover" class="cover" role="dialog" aria-label="Sampul undangan">
+    <img class="cover-bg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Aisle_for_a_Wedding_%28Unsplash%29.jpg/1280px-Aisle_for_a_Wedding_%28Unsplash%29.jpg" alt="">
+    <div class="cover-content">
+      <p class="cover-label">Undangan Pernikahan</p>
+      <p class="cover-names">Rizky <span>&amp;</span> Aisyah</p>
+      <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <!-- Nama tamu diisi dari link: index.html?to=Nama+Tamu -->
+      <p id="guest" class="cover-guest">Tamu Undangan</p>
+      <button id="open" class="btn btn-light">Buka undangan</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== Pembuka ===== -->
+    <section class="hero">
+      <p class="hero-label">The Wedding of</p>
+      <div class="hero-stage">
+        <h1 class="hero-name left">Rizky</h1>
+        <figure class="arch hero-photo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Floral_embrace_%28Unsplash%29.jpg/1280px-Floral_embrace_%28Unsplash%29.jpg" alt="Rizky dan Aisyah dengan buket bunga">
+        </figure>
+        <p class="hero-name right">Aisyah</p>
+      </div>
+      <p class="hero-date">Sabtu, 20 Maret 2027</p>
+    </section>
+
+    <!-- ===== Ayat ===== -->
+    <section class="verse wrap">
+      <span class="divider" aria-hidden="true"></span>
+      <blockquote class="reveal">
+        <p>&ldquo;Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan untukmu, agar kamu merasa tenteram, dan Dia menjadikan di antaramu rasa kasih dan sayang.&rdquo;</p>
+        <cite>QS. Ar-Rum: 21</cite>
+      </blockquote>
+    </section>
+
+    <!-- ===== Mempelai ===== -->
+    <section class="couple wrap">
+      <p class="lead reveal">Assalamu&rsquo;alaikum warahmatullahi wabarakatuh. Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+      <div class="couple-grid">
+        <article class="person reveal">
+          <figure class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/11_%28Unsplash%29.jpg/1280px-11_%28Unsplash%29.jpg" alt="Rizky Pratama" loading="lazy" style="object-position: 70% center"></figure>
+          <h2>Rizky Pratama, S.T.</h2>
+          <p>Putra pertama dari</p>
+          <p class="parents">Bapak Ahmad Fauzi &amp; Ibu Siti Rahma</p>
+          <a href="https://instagram.com/" target="_blank" rel="noopener">@rizkypratama</a>
+        </article>
+        <p class="amp reveal" aria-hidden="true">&amp;</p>
+        <article class="person reveal" style="--i:1">
+          <figure class="arch"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Flowers_2_%28Unsplash%29.jpg/1280px-Flowers_2_%28Unsplash%29.jpg" alt="Aisyah Putri" loading="lazy"></figure>
+          <h2>Aisyah Putri, S.Pd.</h2>
+          <p>Putri kedua dari</p>
+          <p class="parents">Bapak Hendra Wijaya &amp; Ibu Dewi Lestari</p>
+          <a href="https://instagram.com/" target="_blank" rel="noopener">@aisyahputri</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Hitung mundur (latar foto) ===== -->
+    <section class="countdown">
+      <img class="band-bg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Touching_the_bouquet_%28Unsplash%29.jpg/1280px-Touching_the_bouquet_%28Unsplash%29.jpg" alt="" loading="lazy">
+      <div class="countdown-inner wrap">
+        <h2 class="reveal">Menuju hari bahagia</h2>
+        <!-- data-date = waktu acara (ISO, +07:00 = WIB) -->
+        <div id="countdown" class="cd-grid reveal" data-date="2027-03-20T08:00:00+07:00">
+          <div><b data-unit="d">0</b><span>Hari</span></div>
+          <div><b data-unit="h">0</b><span>Jam</span></div>
+          <div><b data-unit="m">0</b><span>Menit</span></div>
+          <div><b data-unit="s">0</b><span>Detik</span></div>
+        </div>
+        <a class="btn btn-light reveal" target="_blank" rel="noopener"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan%20Rizky%20%26%20Aisyah&dates=20270320T010000Z/20270320T070000Z&location=Masjid%20Istiqlal%2C%20Jakarta">
+          Simpan ke kalender
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Acara ===== -->
+    <section class="events">
+      <div class="wrap">
+        <h2 class="title reveal">Waktu &amp; Tempat</h2>
+        <div class="event-grid">
+          <article class="event reveal">
+            <h3>Akad Nikah</h3>
+            <p class="event-date">Sabtu, 20 Maret 2027</p>
+            <p class="event-time">08.00 - 10.00 WIB</p>
+            <span class="divider" aria-hidden="true"></span>
+            <p class="event-place">Masjid Istiqlal</p>
+            <p>Jl. Taman Wijaya Kusuma, Ps. Baru, Sawah Besar, Jakarta Pusat</p>
+            <a class="btn" href="https://maps.google.com/?q=Masjid+Istiqlal+Jakarta" target="_blank" rel="noopener">Lihat lokasi</a>
+          </article>
+          <article class="event reveal" style="--i:1">
+            <h3>Resepsi</h3>
+            <p class="event-date">Sabtu, 20 Maret 2027</p>
+            <p class="event-time">11.00 - 14.00 WIB</p>
+            <span class="divider" aria-hidden="true"></span>
+            <p class="event-place">Balai Kartini</p>
+            <p>Jl. Gatot Subroto Kav. 37, Kuningan, Jakarta Selatan</p>
+            <a class="btn" href="https://maps.google.com/?q=Balai+Kartini+Jakarta" target="_blank" rel="noopener">Lihat lokasi</a>
+          </article>
+        </div>
+        <iframe class="map reveal" title="Peta lokasi resepsi di Balai Kartini" loading="lazy"
+                src="https://maps.google.com/maps?q=Balai+Kartini+Jakarta&output=embed"></iframe>
+      </div>
+    </section>
+
+    <!-- ===== Kisah ===== -->
+    <section class="story wrap">
+      <h2 class="title reveal">Kisah Kami</h2>
+      <ol class="timeline">
+        <li class="reveal"><b>2019</b><div><h3>Pertemuan pertama</h3><p>Kami bertemu di sebuah kepanitiaan kampus. Awalnya hanya rekan satu divisi.</p></div></li>
+        <li class="reveal"><b>2022</b><div><h3>Menjalin hubungan</h3><p>Dari teman bercerita, perlahan tumbuh keyakinan untuk melangkah bersama.</p></div></li>
+        <li class="reveal"><b>2026</b><div><h3>Lamaran</h3><p>Dengan restu kedua keluarga, kami resmi bertunangan.</p></div></li>
+        <li class="reveal"><b>2027</b><div><h3>Hari bahagia</h3><p>Kami mengikat janji suci, dan ingin Anda menjadi bagian dari hari itu.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- ===== Galeri ===== -->
+    <section class="gallery wrap">
+      <h2 class="title reveal">Galeri</h2>
+      <div class="gallery-grid">
+        <figure class="tall"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Bridal_bouquet_%28Unsplash%29.jpg/1280px-Bridal_bouquet_%28Unsplash%29.jpg" alt="Buket bunga pengantin" loading="lazy"></figure>
+        <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Bride_holds_wedding_bands_%28Unsplash%29.jpg/1280px-Bride_holds_wedding_bands_%28Unsplash%29.jpg" alt="Sepasang cincin di telapak tangan" loading="lazy"></figure>
+        <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Groom_holds_bride%27s_hand_%28Unsplash%29.jpg/1280px-Groom_holds_bride%27s_hand_%28Unsplash%29.jpg" alt="Tangan berpegangan dengan cincin" loading="lazy"></figure>
+        <figure class="wide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Garden_in_a_bucket_%28Unsplash%29.jpg/1280px-Garden_in_a_bucket_%28Unsplash%29.jpg" alt="Rangkaian bunga" loading="lazy"></figure>
+        <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/32_%28Unsplash%29.jpg/1280px-32_%28Unsplash%29.jpg" alt="Tangan pengantin dengan cincin" loading="lazy"></figure>
+        <figure class="wide"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Sweet-scented_bouquet_%28Unsplash%29.jpg/1280px-Sweet-scented_bouquet_%28Unsplash%29.jpg" alt="Buket bunga kecil" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- ===== RSVP ===== -->
+    <section id="rsvp" class="rsvp">
+      <div class="wrap narrow">
+        <h2 class="title reveal">Konfirmasi Kehadiran</h2>
+        <p class="lead reveal">Mohon kabari kami apakah Anda dapat hadir. Pesan akan terkirim lewat WhatsApp.</p>
+        <!-- data-wa = nomor WhatsApp penerima, format 62xxxx -->
+        <form id="rsvp-form" class="form reveal" data-wa="6281234567890">
+          <div class="field">
+            <label for="nama">Nama</label>
+            <input id="nama" name="nama" required maxlength="60" autocomplete="name">
+            <small class="err">Nama wajib diisi.</small>
+          </div>
+          <div class="field">
+            <label for="hadir">Kehadiran</label>
+            <select id="hadir" name="hadir">
+              <option value="Hadir">Ya, saya akan hadir</option>
+              <option value="Tidak hadir">Maaf, tidak bisa hadir</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jumlah">Jumlah orang</label>
+            <input id="jumlah" name="jumlah" type="number" min="1" max="5" value="1" required>
+            <small class="err">Isi antara 1 sampai 5 orang.</small>
+          </div>
+          <div class="field">
+            <label for="ucapan">Ucapan &amp; doa (opsional)</label>
+            <textarea id="ucapan" name="ucapan" rows="3" maxlength="500"></textarea>
+          </div>
+          <button class="btn" type="submit">Kirim konfirmasi</button>
+          <p id="rsvp-status" class="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Amplop digital ===== -->
+    <section class="gift wrap narrow">
+      <h2 class="title reveal">Tanda Kasih</h2>
+      <p class="lead reveal">Doa restu Anda adalah karunia terindah bagi kami. Namun jika ingin memberi tanda kasih, dapat melalui:</p>
+      <div class="gift-grid">
+        <div class="account reveal">
+          <p class="bank">BCA</p>
+          <p class="acc-no">1234 5678 90</p>
+          <p>a.n. Rizky Pratama</p>
+          <button class="copy" data-copy="1234567890">Salin nomor</button>
+        </div>
+        <div class="account reveal" style="--i:1">
+          <p class="bank">Mandiri</p>
+          <p class="acc-no">0987 6543 21</p>
+          <p>a.n. Aisyah Putri</p>
+          <button class="copy" data-copy="0987654321">Salin nomor</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Penutup ===== -->
+  <footer class="footer">
+    <div class="wrap narrow">
+      <p class="reveal">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <p class="reveal">Wassalamu&rsquo;alaikum warahmatullahi wabarakatuh.</p>
+      <p class="footer-sign reveal">Kami yang berbahagia,</p>
+      <p class="footer-names reveal">Rizky <span>&amp;</span> Aisyah</p>
+      <p class="footer-family reveal">Keluarga Bapak Ahmad Fauzi<br>Keluarga Bapak Hendra Wijaya</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

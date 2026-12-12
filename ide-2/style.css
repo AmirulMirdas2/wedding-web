@@ -1,0 +1,380 @@
+:root {
+  --white: #fbfaf7;
+  --ink: #3a342e;
+  --muted: #7d7264;
+  --gold: #a88a56;
+  --gold-line: #cdb07a;
+  --script: "Pinyon Script", cursive;
+  --serif: "Cormorant Garamond", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--serif); color: var(--ink); background: var(--white); }
+img { display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ===== Adegan pintu ===== */
+.door-scene {
+  height: 400vh;
+  --p: 0;                                                   /* 0 = belum scroll, 1 = selesai (diisi script.js) */
+  --open: clamp(0, calc(var(--p) / .6), 1);                 /* pintu terbuka di 60% awal scroll */
+  --zoom: clamp(0, calc((var(--p) - .5) / .5), 1);          /* lalu kamera "masuk" melewati pintu */
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  container-type: size;               /* supaya anak-anaknya bisa memakai satuan cqw (= lebar layar adegan) */
+  background: radial-gradient(ellipse at 50% 30%, #fff 0%, var(--white) 55%, #f1ede6 100%);
+
+  /* Semua ukuran adegan dihitung dari tinggi lubang pintu (--D) */
+  --D: min(52dvh, 105vw);
+  --Wd: calc(var(--D) * .4306);                      /* lebar lubang = 2 daun pintu (rasio foto daun 330x1533) */
+  --f: calc(var(--D) * .075);                        /* tebal kusen */
+  --Wt: calc(var(--Wd) + var(--f) * 2);              /* lebar pintu + kusen */
+  --floor: 22dvh;                                    /* tinggi lantai yang terlihat di layar */
+  --edge: calc(50cqw - var(--Wt) / 2);               /* lebar dinding kosong di kiri/kanan pintu */
+
+  /* Tata letak default (layar tegak/sedang): bingkai foto di atas rangkaian bunga */
+  --ov: calc(var(--D) * .08);                        /* seberapa jauh tiang bunga menutupi kusen */
+  --dw: min(var(--D) * .5, var(--edge) + var(--D) * .06);   /* lebar rangkaian bunga */
+  --sh: calc(var(--D) * .40);                        /* tinggi tiang */
+  --pw: min(var(--D) * .36, var(--edge) * .7);       /* lebar bingkai foto */
+  --ph: calc(var(--pw) * 1.159);                     /* tinggi bingkai (rasio gambar 560x649) */
+  --dtop: calc(var(--sh) + var(--dw) * .379 - var(--D) * .03);   /* puncak bunga, diukur dari lantai */
+  --photo-x: calc((var(--edge) - var(--pw)) / 2);   /* bingkai di tengah dinding samping */
+  --photo-y: calc((9dvh + 100dvh - var(--floor) - var(--dtop) - var(--ph)) / 2);  /* di antara plafon & bunga */
+  --garland-w: calc(var(--Wt) * 1.18);
+}
+.room {
+  position: absolute;
+  inset: 0;
+  transform: scale(calc(1 + var(--zoom) * var(--zoom) * 6));
+  transform-origin: 50% calc(100% - var(--floor) - var(--D) * .5);   /* zoom ke tengah lubang pintu */
+  will-change: transform;             /* digeser GPU, tidak digambar ulang tiap frame */
+  /* "mata" penonton untuk lantai & karpet 3D: sedikit di atas lantai */
+  perspective: 100dvh;
+  perspective-origin: 50% calc(100% - var(--floor) - 18dvh);
+}
+
+/* Plafon dengan list profil dan gigi-gigi (dentil) */
+.ceiling {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7dvh;
+  background: linear-gradient(#fff, #f5f2ec);
+  border-bottom: 1px solid var(--gold-line);
+  box-shadow: 0 6px 14px -8px rgba(90, 75, 55, .25);
+}
+.ceiling::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1.2dvh;
+  background: repeating-linear-gradient(90deg, #fff 0 12px, #e4ddd1 12px 14px, #f3efe8 14px 20px);
+  border-top: 1px solid #e6dfd4;
+}
+.skirting {                           /* plint: papan kecil di kaki dinding */
+  position: absolute;
+  inset: auto 0 var(--floor);
+  height: 1.8dvh;
+  background: linear-gradient(#fff 0 35%, #eee8df);
+  border-top: 1px solid #dccfb8;
+}
+
+/* Lantai & karpet: bidang datar yang direbahkan 90° (rotateX) dengan perspektif,
+   jadi sempit di dekat pintu dan melebar ke arah penonton seperti lantai sungguhan. */
+.floor, .carpet {
+  position: absolute;
+  top: calc(100% - var(--floor));
+  height: 62dvh;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+}
+.floor {
+  left: -15%;
+  width: 130%;
+  background:
+    linear-gradient(rgba(120, 100, 75, .14), transparent 35%),
+    #eeeae3 url("assets/floor.webp") 50% 0 / calc(var(--D) * .8) repeat;
+}
+.carpet {
+  left: 50%;
+  width: calc(var(--Wd) * .92);
+  margin-left: calc(var(--Wd) * -.46);
+  background:
+    linear-gradient(rgba(30, 0, 5, .45), transparent 22%),        /* bayangan pintu jatuh di karpet */
+    url("assets/carpet.webp") 50% 0 / 100% auto repeat-y;
+}
+
+/* ===== Bingkai foto di dinding ===== */
+.photo {
+  position: absolute;
+  top: var(--photo-y);
+  width: var(--pw);
+  aspect-ratio: 560 / 649;
+}
+.photo.left { left: var(--photo-x); }
+.photo.right { right: var(--photo-x); }
+.photo .pic {                         /* foto mengisi lubang bingkai (diukur dari gambar bingkai) */
+  position: absolute;
+  left: 27.4%;
+  top: 26.5%;
+  width: 46.7%;
+  height: 52%;
+  object-fit: cover;
+}
+.photo .frame { position: relative; width: 100%; height: 100%; }
+
+/* ===== Pintu ===== */
+.doorway {
+  position: absolute;
+  left: 50%;
+  bottom: var(--floor);
+  width: var(--Wt);
+  transform: translateX(-50%);
+}
+.doorway::after {                      /* bayangan pintu di lantai */
+  content: "";
+  position: absolute;
+  inset: auto -6% -12px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(60, 40, 25, .3), transparent);
+  z-index: -1;
+}
+.cornice {
+  position: relative;
+  height: calc(var(--f) * 1.3);
+  margin: 0 calc(var(--f) * -.5);
+  background: linear-gradient(#fff 0 55%, #f1ece4);
+  border-top: 2px solid var(--gold-line);
+  border-bottom: 2px solid var(--gold-line);
+  box-shadow: 0 8px 12px -8px rgba(80, 60, 40, .3);
+}
+.cornice::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 32%;
+  background: repeating-linear-gradient(90deg, #fff 0 8px, #ddd5c8 8px 9px, #f2eee7 9px 13px);
+}
+.door-frame {
+  position: relative;
+  padding: var(--f) var(--f) 0;
+  background: linear-gradient(90deg, #e9e3da, #fff 22%, #fff 78%, #e6e0d6);
+  box-shadow: 0 12px 30px rgba(90, 75, 55, .18);
+}
+.door-frame::before {                  /* garis emas tipis di dalam kusen */
+  content: "";
+  position: absolute;
+  inset: calc(var(--f) * .42) calc(var(--f) * .42) 0;
+  border: 1.5px solid var(--gold-line);
+  border-bottom: 0;
+  pointer-events: none;
+}
+.opening {
+  position: relative;
+  width: var(--Wd);
+  height: var(--D);
+  container-type: inline-size;         /* ukuran tulisan mengikuti lebar pintu (satuan cqw) */
+  box-shadow: inset 0 0 0 2px #d8cbb2;
+}
+
+/* Cahaya hangat di balik pintu */
+.light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 65%, #fff 0%, #fff9ee 45%, #f1e2c4 100%);
+}
+.leaves { position: absolute; inset: 0; display: flex; perspective: 1600px; overflow: hidden; }
+.leaf {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+.leaf img { width: 100%; height: 100%; }
+.leaf.right img { transform: scaleX(-1); }        /* daun kanan = cermin daun kiri */
+/* rotateY positif dengan poros kiri = sisi kanan bergerak menjauh (pintu membuka ke dalam) */
+.leaf.left { transform-origin: left center; transform: rotateY(calc(var(--open) * 100deg)); }
+.leaf.right { transform-origin: right center; transform: rotateY(calc(var(--open) * -100deg)); }
+.leaf::before {                                   /* daun makin gelap saat berputar menjauhi cahaya */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #2b1d0f;
+  opacity: calc(var(--open) * .25);
+}
+.leaf::after {                                    /* bayangan halus di celah tengah pintu */
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 6%;
+  background: linear-gradient(90deg, transparent, rgba(90, 70, 45, .25));
+}
+.leaf.right::after { inset: 0 auto 0 0; transform: scaleX(-1); }
+
+/* Tulisan dibuat dua kali selebar daun pintu, tiap daun hanya menampilkan separuhnya.
+   Terlihat utuh saat pintu tertutup, terbelah dua saat pintu terbuka. */
+.door-text {
+  position: absolute;
+  top: 30%;
+  width: 200%;
+  text-align: center;
+  font-family: var(--script);
+  font-size: 21cqw;
+  line-height: 1.1;
+  color: #7a5a2a;
+  text-shadow: 0 0 4px #fff, 0 0 10px #fff, 0 0 18px #fff, 0 0 26px #fff;   /* "halo" putih supaya terbaca di atas ukiran */
+}
+.leaf.left .door-text { left: 0; }
+.leaf.right .door-text { right: 0; }
+
+.garland {
+  position: absolute;
+  top: calc(var(--f) * -.35);
+  left: 50%;
+  width: var(--garland-w);
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ===== Tiang emas + rangkaian bunga di kiri-kanan pintu ===== */
+.decor {
+  position: absolute;
+  bottom: calc(var(--floor) - var(--D) * .03);
+  width: var(--dw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 4;
+}
+.decor.left { left: calc(var(--edge) - var(--dw) + var(--ov)); }
+.decor.right { right: calc(var(--edge) - var(--dw) + var(--ov)); }
+.bouquet { position: relative; z-index: 1; width: 100%; margin-bottom: calc(var(--dw) * -.14); }
+.stand { height: var(--sh); width: auto; }
+
+/* Layar lebar (laptop/desktop): bingkai foto pindah ke dinding di luar tiang bunga */
+@media (min-aspect-ratio: 10/7) {
+  .stage {
+    --ov: calc(var(--D) * .10);
+    --dw: calc(var(--D) * .62);
+    --sh: calc(var(--D) * .56);
+    --pw: calc(var(--D) * .42);
+    --photo-x: calc(var(--edge) + var(--ov) - var(--dw) - var(--D) * .07 - var(--pw));
+    --photo-y: calc(100dvh - var(--floor) - var(--D) * .36 - var(--ph));
+    --garland-w: calc(var(--Wd) * 2.3);
+  }
+}
+/* HP (layar sempit & tinggi): dua bingkai berdampingan di dinding atas pintu, di atas untaian bunga */
+@media (max-aspect-ratio: 3/5) {
+  .stage {
+    --D: min(52dvh, 80vw);
+    --pw: min(38vw, (100dvh - var(--floor) - var(--D) * 1.22 - 13dvh) / 1.159);
+    --photo-x: calc(50cqw - var(--pw) - 3vw);
+    --photo-y: calc((9dvh + 100dvh - var(--floor) - var(--D) * 1.22 - var(--ph)) / 2);
+  }
+}
+
+/* Lapisan putih di akhir zoom, supaya menyatu dengan bagian putih di bawahnya */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #fff;
+  pointer-events: none;
+  opacity: clamp(0, calc((var(--zoom) - .55) / .4), 1);
+}
+
+.hint {
+  position: absolute;
+  bottom: 3dvh;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #fff6e6;
+  text-shadow: 0 1px 3px rgba(60, 10, 15, .7);
+  text-align: center;
+  opacity: clamp(0, calc(1 - var(--p) * 8), 1);
+}
+.hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 24px;
+  margin: .4rem auto 0;
+  background: currentColor;
+  transform-origin: top;
+  animation: drip 1.8s ease-in-out infinite;
+}
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* ===== Galeri 3D (digambar oleh galeri.js) =====
+   Sama seperti adegan pintu: section tinggi + layar yang menempel (sticky); --q = progres scroll 0..1 */
+.gallery { height: 700vh; background: #fff; --q: 0; }
+.gallery-stage { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
+.gallery canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }  /* geser vertikal tetap scroll halaman */
+.gallery-title {
+  position: absolute;
+  top: 9dvh;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 9vw, 6rem);
+  line-height: 1.2;
+  color: var(--gold);
+  pointer-events: none;
+  opacity: clamp(0, calc(1 - var(--q) * 7), 1);
+}
+.gallery-hint {
+  position: absolute;
+  bottom: 4dvh;
+  left: 1rem;
+  right: 1rem;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+  pointer-events: none;
+  opacity: clamp(0, calc((.92 - var(--q)) * 10), 1);
+}
+
+/* ===== Setelah galeri (sementara) ===== */
+.after { min-height: 100dvh; display: grid; place-content: center; gap: .5rem; text-align: center; background: #fff; }
+.names { font-family: var(--script); font-size: clamp(3.5rem, 10vw, 6.5rem); color: var(--gold); line-height: 1.2; }
+.date { font-size: 1.4rem; letter-spacing: .08em; color: var(--muted); }
+
+/* ===== Kelopak mawar berjatuhan (diisi script.js) =====
+   Elemen luar <i> jatuh lurus ke bawah sambil bergeser; gambar di dalamnya bergoyang & berputar. */
+.petals { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
+.petals i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  animation: fall var(--t) linear var(--d) infinite;
+  will-change: transform;
+}
+.petals img { width: 100%; animation: sway var(--sway) ease-in-out var(--d) infinite alternate; }
+@keyframes fall {
+  from { transform: translate3d(0, -8vh, 0); }
+  to { transform: translate3d(var(--dx), 108vh, 0); }
+}
+@keyframes sway {
+  from { transform: perspective(200px) translateX(-20px) rotate(0deg) rotateX(15deg); }
+  to { transform: perspective(200px) translateX(20px) rotate(var(--r)) rotateX(65deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint::after { animation: none; }
+}

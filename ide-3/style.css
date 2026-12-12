@@ -1,0 +1,73 @@
+:root {
+  --ink: #3a2e23;
+  --muted: #5e5043;
+  --gold: #87652f;
+  --gold-line: #d6bf91;
+  --rose: #b77d82;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Pinyon Script", cursive;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--serif); color: var(--ink); background: #fff; }
+
+/* ===== Tampilan dasar (tanpa 3D): halaman biasa yang tetap enak dibaca ===== */
+.journey { display: none; }
+.story { max-width: 40rem; margin: 0 auto; padding: 12vh 1.5rem; text-align: center; }
+.float { margin-bottom: 14vh; }
+.scroll-hint { display: none; }
+.flat-only { display: block; width: min(100%, 24rem); margin: 0 auto 2rem; border: 10px solid #fff; outline: 1px solid var(--gold-line); }
+
+/* ===== Tipografi ===== */
+.label, .chapter { font-weight: 600; font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.chapter span { display: block; font-size: 2.4rem; letter-spacing: 0; font-weight: 400; margin-bottom: .2em; }
+.names h1, .card h2 { font-family: var(--script); font-weight: 400; line-height: 1.15; color: #6e5024; }
+.names h1 { font-size: clamp(2.6rem, 11vw, 7.5rem); padding: .1em .2em; white-space: nowrap; }
+.names h1 span, .card h2 span { font-family: var(--serif); font-style: italic; font-size: .5em; color: var(--gold); vertical-align: middle; }
+.line { font-style: italic; font-weight: 500; font-size: clamp(1.5rem, 3.6vw, 2.6rem); line-height: 1.3; max-width: min(18em, 86vw); margin-inline: auto; }
+.caption { font-weight: 500; font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.45; max-width: 13em; margin-inline: auto; color: var(--muted); }
+.caption b { display: block; font-weight: 400; font-size: 2.2em; color: var(--gold); line-height: 1.1; }
+.date { font-weight: 400; font-size: clamp(3rem, 11vw, 8rem); letter-spacing: .04em; color: #6e5024; white-space: nowrap; }
+.scroll-hint { font-style: italic; font-weight: 500; color: var(--muted); font-size: 1.05rem; }
+
+/* ===== Kartu acara ===== */
+.card { padding: 2.4rem 2rem; width: min(34rem, 90vw); margin-inline: auto; background: rgba(255, 255, 255, .82);
+        border: 1px solid var(--gold-line); outline: 1px solid var(--gold-line); outline-offset: -8px; }
+.card h2 { font-size: clamp(2.6rem, 7vw, 4rem); margin: .2rem 0; }
+.day { font-size: 1.25rem; letter-spacing: .06em; }
+.events { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.4rem 0; padding: 1.2rem 0; border-block: 1px solid var(--gold-line); }
+.events h3 { font-weight: 500; font-size: .8rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-bottom: .4rem; }
+.events p { font-size: 1.05rem; line-height: 1.4; }
+.countdown { display: flex; justify-content: center; gap: 1.6rem; margin-bottom: 1.6rem; }
+.countdown b { display: block; font-weight: 400; font-size: 2.4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.countdown span { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+.btn { font: 500 .78rem var(--serif); letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
+       color: #6e5024; padding: .85em 1.5em; border: 1px solid var(--gold); background: #fff; white-space: nowrap; }
+.btn:hover { background: #6e5024; color: #fff; }
+.btn:active { transform: translateY(1px); }
+
+.finale h2 { font-style: italic; font-weight: 400; font-size: clamp(1.8rem, 4.4vw, 3rem); margin-bottom: .5rem; }
+.finale p { color: var(--muted); font-size: 1.15rem; margin-bottom: 1.4rem; }
+
+@media (max-width: 30rem) {
+  .events { grid-template-columns: 1fr; }
+  .countdown { gap: 1rem; }
+  .card { padding: 2rem 1.2rem; }
+}
+
+/* ===== Mode 3D (lorong.js menambahkan kelas .deep bila WebGL siap) ===== */
+.deep .journey { display: block; height: 1800vh; }
+.deep .stage { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
+.deep canvas { display: block; width: 100%; height: 100%; }
+.deep .glow { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+              background: radial-gradient(ellipse at 50% 45%, #fff 30%, rgba(255, 252, 246, .85) 70%, rgba(255, 248, 238, .6)); }
+.deep .story { position: fixed; inset: 0; max-width: none; padding: 0; pointer-events: none; z-index: 2; }
+/* Halo + kabut lembut di belakang tulisan agar tidak menyatu dengan latar dan bingkai */
+.deep .float { position: absolute; left: 0; top: 0; margin: 0; visibility: hidden; will-change: transform, opacity;
+               padding: 1.2em 2em; text-shadow: 0 0 2px #fff, 0 0 10px #fff, 0 0 22px #fff;
+               background: radial-gradient(closest-side, rgba(255, 252, 246, .92), rgba(255, 252, 246, .6) 60%, transparent); }
+.deep .card { padding: 2.4rem 2rem; background: rgba(255, 255, 255, .9); }
+.deep .scroll-hint { display: block; }
+.deep .flat-only { display: none; }
+.deep .finale { width: min(40rem, 92vw); }

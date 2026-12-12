@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pernikahan Rizky &amp; Aisyah</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ucapan.css">
+</head>
+<body>
+
+  <!--
+    "A Journey Through Our Love Story"
+    .journey sengaja sangat tinggi supaya ada jarak scroll. Kanvas 3D menempel (sticky) di layar,
+    dan lorong.js menggerakkan kamera maju sesuai progres scroll.
+    Setiap elemen .float punya posisi di dunia 3D (data-x, data-y, data-z); lorong.js memproyeksikannya
+    ke layar sehingga tulisan ikut membesar saat didekati lalu lewat.
+    Tanpa WebGL atau dengan "kurangi gerakan", halaman jatuh ke tampilan biasa (kelas .flat).
+    Sumber & lisensi aset: assets/SUMBER.md
+  -->
+  <div class="journey" id="journey">
+    <div class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="glow" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <main class="story">
+    <!-- 01 — The Beginning -->
+    <section class="float names" data-z="0.5" data-y="0.12">
+      <p class="label">Undangan Pernikahan</p>
+      <h1>Rizky <span>&amp;</span> Aisyah</h1>
+    </section>
+    <p class="float line" data-z="-1.4" data-y="-0.42">Every love story begins somewhere&hellip;</p>
+    <p class="float scroll-hint" data-z="0.4" data-y="-0.8">Gulir perlahan untuk memulai perjalanan</p>
+
+    <!-- 02 — Our Memories -->
+    <p class="float chapter" data-z="-4.2" data-y="0.55"><span>02</span> Our Memories</p>
+
+    <!-- 03 — Our Love Story -->
+    <p class="float chapter" data-z="-15.4" data-y="0.55"><span>03</span> Our Love Story</p>
+    <p class="float caption" data-z="-17.6" data-x="-0.45" data-y="0.05"><b>2021</b>Pertama kali bertemu, di sebuah sore yang biasa saja.</p>
+    <p class="float caption" data-z="-20.6" data-x="0.45" data-y="-0.05"><b>2022</b>Perjalanan pertama, dan kami tahu ini bukan kebetulan.</p>
+    <p class="float line" data-z="-22.4" data-y="0.02">Every moment with you becomes a beautiful memory.</p>
+    <p class="float caption" data-z="-24.6" data-x="-0.45" data-y="0.05"><b>2026</b>Sebuah pertanyaan, dan jawaban &ldquo;iya&rdquo;.</p>
+    <p class="float caption" data-z="-27.6" data-x="0.45" data-y="-0.05"><b>2027</b>Menghitung hari menuju selamanya.</p>
+
+    <!-- 04 — The Promise -->
+    <p class="float chapter" data-z="-30" data-y="0.55"><span>04</span> The Promise</p>
+    <p class="float line" data-z="-34.6" data-y="0.5">A promise for forever.</p>
+    <p class="float date" data-z="-39.6" data-y="0.02">20 &middot; 03 &middot; 2027</p>
+
+    <!-- 05 — The Wedding Day -->
+    <section class="float card" data-z="-44.2" data-y="0" aria-labelledby="hari-h">
+      <p class="label">The Wedding Day</p>
+      <h2 id="hari-h">Rizky <span>&amp;</span> Aisyah</h2>
+      <p class="day">Sabtu, 20 Maret 2027</p>
+      <div class="events">
+        <div><h3>Akad Nikah</h3><p>08.00 &ndash; 10.00 WIB</p><p>Masjid Istiqlal, Jakarta Pusat</p></div>
+        <div><h3>Resepsi</h3><p>11.00 &ndash; 14.00 WIB</p><p>Balai Kartini, Jakarta Selatan</p></div>
+      </div>
+      <!-- data-date = waktu acara (ISO, +07:00 = WIB) -->
+      <div class="countdown" data-date="2027-03-20T08:00:00+07:00" aria-label="Hitung mundur">
+        <div><b>0</b><span>Hari</span></div><div><b>0</b><span>Jam</span></div>
+        <div><b>0</b><span>Menit</span></div><div><b>0</b><span>Detik</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://maps.google.com/?q=Masjid+Istiqlal+Jakarta" target="_blank" rel="noopener">Lokasi akad</a>
+        <a class="btn" href="https://maps.google.com/?q=Balai+Kartini+Jakarta" target="_blank" rel="noopener">Lokasi resepsi</a>
+      </div>
+    </section>
+
+    <!-- Doa & Tanda Kasih: tombolnya membuka jendela buku ucapan / amplop digital (lihat ucapan.js) -->
+    <section class="float card gift" data-z="-47.8" data-y="0" aria-labelledby="doa">
+      <p class="label">Doa &amp; Tanda Kasih</p>
+      <h2 id="doa">Kirim ucapan untuk kami</h2>
+      <p class="gift-text">Doa restu Anda adalah hadiah terindah bagi kami. Tuliskan ucapan dalam sepucuk surat, atau kirim tanda kasih lewat amplop digital.</p>
+      <div class="actions">
+        <button class="btn" type="button" data-open="dlg-ucapan">Tulis ucapan</button>
+        <button class="btn" type="button" data-open="dlg-hadiah">Amplop digital</button>
+      </div>
+    </section>
+
+    <!-- 06 — Forever Begins (foto utama = bingkai 3D besar; <img> hanya untuk tampilan tanpa 3D) -->
+    <section class="float finale" data-z="-50.6" data-y="-0.78">
+      <img class="flat-only" src="../ide-2/assets/galeri/8.webp" alt="Foto utama Rizky dan Aisyah" loading="lazy">
+      <h2>And so, our forever begins.</h2>
+      <p>Terima kasih atas doa dan kehadiran Anda di hari bahagia kami.</p>
+      <div class="actions">
+        <a class="btn" href="#top" data-go="0">Kembali ke awal</a>
+        <a class="btn" href="#hari-h" data-go="card">Lihat undangan</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Amplop digital: ganti bank, nomor, dan nama pemilik rekening ===== -->
+  <dialog class="sheet" id="dlg-hadiah" aria-labelledby="hadiah-judul">
+    <button class="x" type="button" data-close aria-label="Tutup">&times;</button>
+    <p class="label">Amplop Digital</p>
+    <h2 id="hadiah-judul">Tanda Kasih</h2>
+    <p class="note">Tanpa mengurangi rasa hormat, bagi Anda yang ingin memberikan tanda kasih dapat melalui rekening berikut.</p>
+    <div class="accounts">
+      <div class="acct">
+        <p class="bank">Bank BCA</p>
+        <p class="num">1234 5678 90</p>
+        <p class="holder">a.n. Rizky Pratama</p>
+        <button class="btn" type="button" data-copy="1234567890">Salin nomor</button>
+      </div>
+      <div class="acct">
+        <p class="bank">Bank Mandiri</p>
+        <p class="num">0987 6543 2100</p>
+        <p class="holder">a.n. Aisyah Putri</p>
+        <button class="btn" type="button" data-copy="098765432100">Salin nomor</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Buku ucapan: menulis surat lalu memasukkannya ke amplop; amplop tamu lain bisa dibuka ===== -->
+  <dialog class="sheet wide" id="dlg-ucapan" aria-labelledby="ucapan-judul">
+    <button class="x" type="button" data-close aria-label="Tutup">&times;</button>
+    <p class="label">Buku Ucapan</p>
+    <h2 id="ucapan-judul">Ucapan &amp; Doa</h2>
+    <form class="compose">
+      <div class="env open front read">
+        <span class="env-back"></span>
+        <div class="letter">
+          <p class="l-to">Untuk Rizky &amp; Aisyah</p>
+          <textarea name="pesan" required maxlength="600" placeholder="Tulis ucapan dan doa Anda&hellip;" aria-label="Ucapan dan doa"></textarea>
+          <label class="l-from">Dari <input name="nama" required maxlength="60" autocomplete="name" placeholder="nama Anda"></label>
+        </div>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="seal">R&amp;A</span>
+        <span class="from"></span>
+      </div>
+      <button class="btn" type="submit">Masukkan ke amplop</button>
+      <p class="status" role="status"></p>
+    </form>
+    <ul class="envelopes" aria-label="Ucapan dari para tamu"></ul>
+  </dialog>
+
+  <!-- Membaca satu ucapan: amplop besar yang terbuka dan suratnya keluar -->
+  <dialog class="reader" id="dlg-baca" aria-label="Surat ucapan">
+    <div class="env">
+      <span class="env-back"></span>
+      <div class="letter">
+        <p class="l-to">Untuk Rizky &amp; Aisyah</p>
+        <p class="l-msg"></p>
+        <p class="l-from"></p>
+        <p class="l-date"></p>
+      </div>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="seal">R&amp;A</span>
+      <span class="from"></span>
+    </div>
+    <button class="btn" type="button" data-close>Tutup surat</button>
+  </dialog>
+
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script src="ucapan.js" defer></script>
+  <script type="module" src="lorong.js"></script>
+</body>
+</html>
